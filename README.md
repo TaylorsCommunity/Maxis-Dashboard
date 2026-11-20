@@ -2,6 +2,17 @@
 
 Version 8.0.0 adds a Coursera-style learning player for participants on top of the version 7 learning and monitoring product. It contains no demonstration users, participants, courses, videos, assessments, attendance, business records or testimonials.
 
+## Baselines, monthly updates and social media (version 10)
+
+- **Sign-up baseline:** at first sign-up the participant gives rough figures for the month before joining: sales, costs, net profit (filled in as sales minus costs), employees, customers, online or WhatsApp orders and the channels they sell through. Estimates are expected; customers and online orders may be left blank.
+- **Who can enter figures:** the participant, or their mentor or an admin on their behalf (from the participant's profile: **Edit sign-up baseline** and **Add monthly update**). The database records who entered each record.
+- **Monthly update:** due on the 10th of the following month, with the same estimate-friendly fields.
+- **Social media (TikTok, Instagram, Facebook):** with consent, the participant adds followers, posts, views or reach and engagements from each app's insights, plus a screenshot, at sign-up and every month. Screenshots are shrunk in the browser (about 100–200 KB) and stored privately in the `m-social-evidence` bucket; stakeholders never see them.
+- **Mentor checks:** **Social media checks** lists each month's updates beside their screenshots, with big changes flagged, so the mentor can **Verify** or **Query** them. Queried updates show the note to the participant.
+- **Storage:** admins clear screenshots verified more than 90 days ago from the same page. The numbers are kept.
+- **Engagement rate** = engagements ÷ views (or reach) × 100 for the month. Engagements ÷ followers was not used because it exceeds 100% on TikTok.
+- **Dashboard:** the **Digital & social** tab shows participants using social media, typical follower growth since sign-up, monthly engagements, engagement rate, updates verified, platforms, online share of sales and sales channels.
+
 ## Dashboard (version 9)
 
 The programme overview is organised around one **reporting month**. Monthly business updates for a month are due on the **10th of the following month**.
@@ -57,8 +68,9 @@ Run these files in the intended Supabase project's **SQL Editor**, in order:
 7. `supabase/migrations/007_function_grants.sql`
 8. `supabase/migrations/008_submitted_assignments_unlock.sql`
 9. `supabase/migrations/009_dashboard_v2.sql`
+10. `supabase/migrations/010_baselines_social_media.sql`
 
-If migrations 001–008 have already succeeded, run only migration 009. All migrations are idempotent and insert no demonstration programme records.
+If migrations 001–009 have already succeeded, run only migration 010. All migrations are idempotent and insert no demonstration programme records.
 
 Every portal-owned table, policy and function uses the `m_` prefix. This keeps portal data separate from the other application using the same Supabase project.
 
@@ -167,7 +179,7 @@ Never place a service-role key in this repository, Vercel or browser code.
 - `npm run check` — syntax and production validation
 - `npm run build` — creates the static `dist` folder for Vercel
 
-Redeploy to Vercel after running migration 009. No package installation is required.
+Redeploy to Vercel after running migration 010. No package installation is required.
 
 ## Current limitations
 
