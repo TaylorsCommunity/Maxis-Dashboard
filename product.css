@@ -383,3 +383,40 @@ td small{display:block;margin-top:4px}
 .delete-icon svg{width:15px;height:15px}
 #delete-dialog .danger:disabled{opacity:.45}
 @media(max-width:900px){.builder-item{grid-template-columns:auto 32px minmax(0,1fr)}.builder-item>.delete-icon{grid-column:3;justify-self:start}}
+
+/* ===== v11: reminders, badges and language ===== */
+#nav button>span:not(.nav-badge){flex:1;min-width:0}
+.nav-badge{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#c2410c;color:#fff;font-size:11px;font-weight:700;display:inline-grid;place-items:center;font-variant-numeric:tabular-nums;flex-shrink:0}
+.menu-button{position:relative}
+.menu-button.has-alerts::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#c2410c;box-shadow:0 0 0 2px #fff}
+.reminder-banner{display:flex;align-items:flex-start;gap:14px;border:1px solid;border-radius:14px;padding:14px 16px;margin:0 0 16px}
+.reminder-banner>.icon{width:20px;height:20px;flex-shrink:0;margin-top:1px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.reminder-banner>div{flex:1;min-width:0}
+.reminder-banner strong{display:block;font-size:14px;line-height:1.4}
+.reminder-banner p{margin:3px 0 0;font-size:12.5px;line-height:1.5}
+.reminder-banner>button{flex-shrink:0;align-self:center}
+.reminder-banner.due{background:#fff7e7;border-color:#efd59b;color:#6b4a07}
+.reminder-banner.late{background:#fdeff0;border-color:#efc5ca;color:#8a2633}
+.reminder-banner.info{background:#edf2fc;border-color:#c9d7f2;color:var(--blue)}
+.graded-links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
+.graded-links .text-btn{font-weight:650;color:inherit;display:inline-flex;align-items:center;gap:4px;padding:2px 0}
+.graded-links .icon{width:14px;height:14px}
+@media(max-width:650px){.reminder-banner{flex-wrap:wrap}.reminder-banner>button{margin-left:34px}}
+.auth-top{display:flex;justify-content:space-between;align-items:center;gap:10px 12px;flex-wrap:wrap;margin-bottom:9px}
+.auth-top .eyebrow{margin:0}
+.lang-switch{display:inline-flex;padding:3px;background:#f2f5ef;border-radius:999px;gap:2px}
+.lang-switch button{border:0;background:transparent;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:650;color:var(--muted);cursor:pointer}
+.lang-switch button.active{background:#fff;color:var(--green);box-shadow:0 1px 4px #2032271a}
+.onboarding-lang{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;font-size:12.5px;color:var(--muted)}
+.lang-options{display:grid;gap:10px}
+.lang-option{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff}
+.lang-option:has(input:checked){border-color:var(--green);background:var(--soft)}
+.lang-option input{accent-color:var(--green);width:18px;height:18px;margin:0;flex-shrink:0}
+.lang-option b{display:block;font-size:14px;color:var(--ink)}
+.lang-option small{display:block;color:var(--muted);font-size:12px}
+.reminder-cell{min-width:170px}
+.wa-btn{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none}
+.wa-btn .icon{width:14px;height:14px}
+small.reminded{display:block;margin-top:5px;color:var(--muted);font-size:11px}
+#dash-panel-attention td:first-child{min-width:150px}
+#dash-panel-attention td:nth-child(2){min-width:110px}

@@ -1,6 +1,15 @@
 # eKelas Usahawan — Learning & Impact Portal
 
-Version 8.0.0 adds a Coursera-style learning player for participants on top of the version 7 learning and monitoring product. It contains no demonstration users, participants, courses, videos, assessments, attendance, business records or testimonials.
+Version 11.0.0 adds monthly reminders, mentor-only alerts and an English / Bahasa Malaysia setting. Version 8 added a Coursera-style learning player for participants on top of the version 7 learning and monitoring product. It contains no demonstration users, participants, courses, videos, assessments, attendance, business records or testimonials.
+
+## Reminders, mentor alerts and language (version 11)
+
+- **Who gets alerts:** only the participant's assigned mentor (People & access → Mentor). Other mentors in the cohort and administrators are not alerted. Alerts cover mentor-graded work to grade and social media figures to check. If a participant moves to another mentor, the previous mentor's unread alerts for them close and the new mentor is alerted to anything still waiting. A participant with no mentor triggers no alert, so assign one to every participant.
+- **Where alerts appear:** a count beside the menu item (Assignments, Social media checks, My business, My learning), a dot on the menu button and a count in the browser tab title. Alerts about social media figures clear themselves once nothing from that participant is left to check.
+- **Participant reminders:** from the 1st of each month, My learning and My business show a banner until last month's business update (and social media figures, for participants who track social media) is published. It counts down to the 10th, then shows as overdue. Queried social media figures and newly graded assignments also show as banners.
+- **Remind on WhatsApp:** in Programme overview → Needs attention, the participant's mentor can open WhatsApp with a ready message in the participant's language. The portal records who sent it and when, and shows this to the mentor and to administrators. Administrators can send reminders only to participants with no mentor, so each participant hears from one person. The phone number comes from the business profile; Malaysian numbers such as 012-345 6789 are converted to +60 automatically.
+- **Language:** Account & settings → Language switches between English and Bahasa Malaysia, and the choice follows the account to other devices. The sign-in page and the first profile set-up also have a switch. Participant screens are translated; most staff screens stay in English for now. Stored values (sales channels, sectors, states) stay in English so the dashboards still group them correctly. Translations live in `i18n.js` and should be reviewed by a native speaker.
+- **Email reminders** are not sent; they need a custom SMTP sender first (see Email confirmation below).
 
 ## Baselines, monthly updates and social media (version 10)
 
@@ -69,8 +78,9 @@ Run these files in the intended Supabase project's **SQL Editor**, in order:
 8. `supabase/migrations/008_submitted_assignments_unlock.sql`
 9. `supabase/migrations/009_dashboard_v2.sql`
 10. `supabase/migrations/010_baselines_social_media.sql`
+11. `supabase/migrations/011_reminders_language.sql`
 
-If migrations 001–009 have already succeeded, run only migration 010. All migrations are idempotent and insert no demonstration programme records.
+If migrations 001–010 have already succeeded, run only migration 011. All migrations are idempotent and insert no demonstration programme records.
 
 Every portal-owned table, policy and function uses the `m_` prefix. This keeps portal data separate from the other application using the same Supabase project.
 
@@ -181,7 +191,7 @@ Never place a service-role key in this repository, Vercel or browser code.
 - `npm run check` — syntax and production validation
 - `npm run build` — creates the static `dist` folder for Vercel
 
-Redeploy to Vercel after running migration 010. No package installation is required.
+Redeploy to Vercel after running migration 011. No package installation is required.
 
 ## Current limitations
 

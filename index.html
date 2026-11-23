@@ -6,18 +6,18 @@
   <title>eKelas Usahawan | Learning & Impact Portal</title>
   <meta name="description" content="Secure learning, programme monitoring and stakeholder reporting portal.">
   <link rel="icon" type="image/png" href="endorsement-logo.png">
-  <link rel="stylesheet" href="style.css?v=10.0.0">
-  <link rel="stylesheet" href="product.css?v=10.0.0">
+  <link rel="stylesheet" href="style.css?v=11.0.0">
+  <link rel="stylesheet" href="product.css?v=11.0.0">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
   <div class="nav-edge" id="nav-edge" aria-hidden="true"></div>
   <aside class="sidebar" id="sidebar" inert>
     <a class="brand" href="#" data-page="overview" aria-label="Taylor's Community portal home">
       <img src="endorsement-logo.png" alt="Taylor's Community — an initiative by Taylor's Education Group">
     </a>
-    <div class="workspace-label">eKelas Usahawan<small>Learning & impact portal</small></div>
-    <div class="nav-caption">WORKSPACE</div>
+    <div class="workspace-label">eKelas Usahawan<small data-i18n>Learning & impact portal</small></div>
+    <div class="nav-caption" data-i18n>WORKSPACE</div>
     <nav id="nav" aria-label="Main navigation"></nav>
     <div class="side-bottom">
       <div class="pathway"><span>PROGRAMME PORTAL</span><strong>Learn. Monitor.<br>Measure impact.</strong><i aria-hidden="true">↗</i></div>
@@ -35,20 +35,21 @@
           <span class="account-avatar" id="account-avatar" aria-hidden="true">TC</span>
         </button>
         <div class="account-menu" id="account-menu" role="menu" hidden>
-          <button type="button" data-page="account" role="menuitem">Account & system</button>
-          <button type="button" id="sign-out" role="menuitem">Sign out</button>
+          <button type="button" data-page="account" role="menuitem" data-i18n>Account & settings</button>
+          <button type="button" id="sign-out" role="menuitem" data-i18n>Sign out</button>
         </div>
       </div>
     </header>
     <main id="main" tabindex="-1">
       <div id="content" aria-live="polite"><div class="loading-card">Loading portal…</div></div>
-      <footer><b>eKelas Usahawan</b><span>Learning & impact portal</span></footer>
+      <footer><b>eKelas Usahawan</b><span data-i18n>Learning & impact portal</span></footer>
     </main>
   </div>
 
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="config.js?v=10.0.0"></script>
+  <script src="config.js?v=11.0.0"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js?v=10.0.0"></script>
+  <script src="i18n.js?v=11.0.0"></script>
+  <script src="app.js?v=11.0.0"></script>
 </body>
 </html>

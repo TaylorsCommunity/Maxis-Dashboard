@@ -8,6 +8,7 @@ const assets = [
   'style.css',
   'product.css',
   'endorsement-logo.png',
+  'i18n.js',
   'app.js'
 ];
 

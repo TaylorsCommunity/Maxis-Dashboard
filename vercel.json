@@ -6,7 +6,7 @@
   "cleanUrls": true,
   "headers": [
     {
-      "source": "/(config|app).js",
+      "source": "/(config|app|i18n).js",
       "headers": [
         { "key": "Cache-Control", "value": "no-store, max-age=0" }
       ]
