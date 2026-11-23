@@ -112,6 +112,8 @@ Only administrators can create staff invitations. The invitation is email-bound,
 3. Each module contains required or optional videos, readings and workbooks, plus assessments, in any order. Use the arrows to reorder items.
 4. For each assessment the admin sets the pass mark, attempts (blank = unlimited), optional time limit, optional due date and points.
 5. Admin selects **Manage cohort access** from inside the course.
+
+To retire a course, use **Hide from participants** (reversible). **Delete course** permanently removes its modules, items, quizzes and every participant submission, grade, progress record and note in it; the confirmation lists what will be lost and asks for the course name. Modules, learning items and quizzes have the same delete option, with **Unpublish instead** as the reversible choice.
 6. All participants in the authorised cohort receive the course automatically.
 7. Participants complete the course in sequence:
    - later modules remain locked until the previous module is complete;

@@ -374,3 +374,12 @@ td small{display:block;margin-top:4px}
 .query-form{margin-top:10px;min-width:280px}
 .query-form textarea{min-height:70px}
 @media(max-width:900px){.check-card{grid-template-columns:1fr}.check-shot{min-height:140px}.check-figures{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== v10.1: delete course content ===== */
+.impact-list{margin:6px 0 14px;padding-left:20px;font-size:13px;line-height:1.8}
+.builder-item{grid-template-columns:auto 36px minmax(0,1fr) auto auto auto}
+.delete-icon{background:#fbeff0;color:var(--red)}
+.delete-icon:hover{background:#f6dcdf;color:var(--red)}
+.delete-icon svg{width:15px;height:15px}
+#delete-dialog .danger:disabled{opacity:.45}
+@media(max-width:900px){.builder-item{grid-template-columns:auto 32px minmax(0,1fr)}.builder-item>.delete-icon{grid-column:3;justify-self:start}}
