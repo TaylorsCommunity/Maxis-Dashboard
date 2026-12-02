@@ -1,6 +1,16 @@
 # eKelas Usahawan — Learning & Impact Portal
 
-Version 11.0.0 adds monthly reminders, mentor-only alerts and an English / Bahasa Malaysia setting. Version 8 added a Coursera-style learning player for participants on top of the version 7 learning and monitoring product. It contains no demonstration users, participants, courses, videos, assessments, attendance, business records or testimonials.
+Version 12.0.0 adds a phone layout. Version 11 added monthly reminders, mentor-only alerts and an English / Bahasa Malaysia setting. Version 8 added a Coursera-style learning player for participants on top of the version 7 learning and monitoring product. It contains no demonstration users, participants, courses, videos, assessments, attendance, business records or testimonials.
+
+## Phone layout (version 12)
+
+Most participants use the portal on a phone. Below 650px wide:
+
+- **Tab bar:** a bar at the bottom of the screen replaces the menu button. Participants get Learning, Business, Profile and Settings. Mentors and administrators get their four main pages plus **More**, which opens the full menu. Alert counts show on the tabs. The bar hides during a timed quiz and while a lesson is open.
+- **Lessons:** Previous and Next stay pinned to the bottom of the screen while reading.
+- **Tables:** each row becomes a card with every value labelled, so nothing is hidden off the side of the screen. This covers the WhatsApp reminder and View profile buttons in Needs attention, and the mentor's note on queried social media figures.
+- **Forms:** pop-up forms fill the screen and keep Cancel and Save at the bottom. Text boxes use 16px text so iPhones do not zoom in, number fields open the number keypad (except net profit, which can be negative) and the phone number field opens the phone keypad.
+- Larger desktop and tablet screens keep the existing layout.
 
 ## Reminders, mentor alerts and language (version 11)
 

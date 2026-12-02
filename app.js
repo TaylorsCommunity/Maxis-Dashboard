@@ -60,6 +60,14 @@
     stakeholder: [['overview', 'Programme overview', 'overview'], ['reports', 'Reports', 'reports']],
     participant: [['learning', 'My learning', 'learning'], ['business', 'My business', 'business'], ['profile', 'My profile', 'people']]
   };
+  // Phone tab bar (shown below 650px wide): each role's main destinations with short labels.
+  // Anything not listed stays in the menu drawer, opened from "More".
+  const TABBAR = {
+    admin: [['overview', 'Overview', 'overview'], ['people', 'People', 'people'], ['learning', 'Courses', 'learning'], ['grading', 'Grading', 'grading']],
+    mentor: [['overview', 'Overview', 'overview'], ['people', 'Mentees', 'people'], ['grading', 'Grading', 'grading'], ['social', 'Social', 'social']],
+    stakeholder: [['overview', 'Overview', 'overview'], ['reports', 'Reports', 'reports'], ['account', 'Settings', 'settings']],
+    participant: [['learning', 'Learning', 'learning'], ['business', 'Business', 'business'], ['profile', 'Profile', 'people'], ['account', 'Settings', 'settings']]
+  };
   const typeLabels = { video: 'Video', reading: 'Reading', workbook: 'Workbook', automatic: 'Graded quiz', mentor: 'Mentor-graded assignment', mixed: 'Graded assessment', multiple_choice: 'Multiple choice', checkboxes: 'Checkboxes', short_text: 'Short answer', long_text: 'Long answer', file_url: 'Assignment link' };
 
   function icon(name) {
@@ -87,7 +95,9 @@
       check: '<path d="M20 6L9 17l-5-5"/>',
       trash: '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/>',
       social: '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-4-.9L3 20l1.1-4A8.4 8.4 0 1 1 21 11.5z"/>',
-      arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>'
+      arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+      settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+      more: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'
     };
     return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${paths[name] || paths.overview}</svg>`;
   }
@@ -141,7 +151,7 @@
 
   function langSwitch() { return `<div class="lang-switch" role="group" aria-label="${tx('Language')}">${LANGUAGES.map(([id, label]) => `<button type="button" lang="${id}" data-set-lang="${id}" class="${state.lang === id ? 'active' : ''}" aria-pressed="${state.lang === id}">${label}</button>`).join('')}</div>`; }
   function renderLogin(message = '', type = '') {
-    $('sidebar').hidden = true; document.body.classList.add('no-nav'); setNav(false); $('account-control').hidden = true;
+    $('sidebar').hidden = true; document.body.classList.add('no-nav', 'signed-out'); hideTabbar(); setNav(false); $('account-control').hidden = true;
     const signin = state.authMode === 'signin'; const participant = state.authMode === 'signup'; const staff = state.authMode === 'staff';
     const signinForm = `<form id="password-login"><label class="field">${tx('Email')}<input type="email" name="email" autocomplete="email" required></label><label class="field">${tx('Password')}<input type="password" name="password" autocomplete="current-password" required minlength="8"></label><button class="primary" type="submit">${tx('Sign in')}</button></form><p class="help-text">${tx('Forgot your password? Contact your programme administrator.')}</p>`;
     const participantForm = `<form id="participant-signup"><div class="form-grid"><label class="field full">${tx('Cohort signup code')}<input name="signup_code" required autocomplete="off" placeholder="EKU-XXXXXXXXXXXX" style="text-transform:uppercase"><small>${tx('This determines which cohort you join.')}</small></label><label class="field full">${tx('Full name')}<input name="display_name" required minlength="2" autocomplete="name"></label><label class="field">${tx('Email')}<input type="email" name="email" required autocomplete="email"></label><label class="field">${tx('Re-enter email')}<input type="email" name="confirm_email" required autocomplete="off"></label><p class="help-text full">${tx('Your email becomes your sign-in, so check it carefully. Your account is ready as soon as it is created.')}</p><label class="field">${tx('Password')}<input type="password" name="password" required minlength="8" autocomplete="new-password"></label><label class="field">${tx('Confirm password')}<input type="password" name="confirm_password" required minlength="8" autocomplete="new-password"></label></div><button class="primary" type="submit">${tx('Create participant account')}</button></form>`;
@@ -150,7 +160,7 @@
   }
 
   function renderNoAccess() {
-    $('sidebar').hidden = true; document.body.classList.add('no-nav'); setNav(false); $('account-control').hidden = false;
+    $('sidebar').hidden = true; document.body.classList.add('no-nav'); document.body.classList.remove('signed-out'); hideTabbar(); setNav(false); $('account-control').hidden = false;
     const email = state.session?.user?.email || ''; $('account-name').textContent = email; $('account-avatar').textContent = initials(email);
     $('content').innerHTML = `<section class="card access-card"><div class="eyebrow">${tx('ACCESS PENDING')}</div><h1>${tx('Your account is not assigned to this portal')}</h1><p>${tx('Participants must register with a cohort code. Mentors and stakeholders must use an administrator-issued staff invitation.')}</p><div class="actions" style="justify-content:center"><button class="secondary" id="retry-access">${tx('Check access again')}</button><button class="secondary" id="pending-signout">${tx('Sign out')}</button></div></section>`;
   }
@@ -167,9 +177,16 @@
   }
   function applyBadges() {
     const counts = badgeCounts(); let total = 0;
+    const badge = n => `<span class="nav-badge"><span aria-hidden="true">${n > 9 ? '9+' : n}</span><span class="sr-only">${tx('{n} to look at', { n })}</span></span>`;
     document.querySelectorAll('#nav [data-page]').forEach(button => {
       const n = Number(counts[button.dataset.page] || 0); total += n; button.querySelector('.nav-badge')?.remove();
-      if (n) button.insertAdjacentHTML('beforeend', `<span class="nav-badge"><span aria-hidden="true">${n > 9 ? '9+' : n}</span><span class="sr-only">${tx('{n} to look at', { n })}</span></span>`);
+      if (n) button.insertAdjacentHTML('beforeend', badge(n));
+    });
+    // Phone tab bar: a count on each tab, and "More" carries the counts of pages that only live in the drawer.
+    const tabbed = new Set([...document.querySelectorAll('#tabbar [data-page]')].map(b => b.dataset.page));
+    document.querySelectorAll('#tabbar [data-page], #tabbar [data-tab-more]').forEach(button => {
+      const n = button.dataset.tabMore != null ? Object.entries(counts).filter(([page]) => !tabbed.has(page)).reduce((sum, [, v]) => sum + Number(v || 0), 0) : Number(counts[button.dataset.page] || 0);
+      button.querySelector('.nav-badge')?.remove(); if (n) button.insertAdjacentHTML('beforeend', badge(n));
     });
     const menu = $('menu-toggle'); if (menu) { menu.classList.toggle('has-alerts', total > 0); menu.title = total ? t('{n} to look at', { n: total }) : ''; }
     document.title = `${total ? `(${total}) ` : ''}eKelas Usahawan | ${t('Learning & Impact Portal')}`;
@@ -185,11 +202,46 @@
   function renderShell() {
     const nav = navigation[state.member.role] || [];
     if (state.page !== 'account' && !nav.some(v => v[0] === state.page)) state.page = nav[0]?.[0] || 'overview';
-    $('sidebar').hidden = false; document.body.classList.remove('no-nav'); $('account-control').hidden = false;
+    $('sidebar').hidden = false; document.body.classList.remove('no-nav', 'signed-out'); $('account-control').hidden = false;
     $('account-name').textContent = state.member.display_name; $('account-avatar').textContent = initials(state.member.display_name);
     $('nav').innerHTML = nav.map(([id, label, ico]) => `<button data-page="${id}" class="${state.page === id ? 'active' : ''}">${icon(ico)}<span>${tx(label)}</span></button>`).join('');
     $('crumb').textContent = state.page === 'account' ? t('Account & settings') : t(nav.find(v => v[0] === state.page)?.[1] || 'Portal');
+    renderTabbar(nav);
     applyBadges();
+  }
+  function renderTabbar(nav) {
+    const tabs = (TABBAR[state.member.role] || []).filter(([id]) => id === 'account' || nav.some(v => v[0] === id));
+    const more = nav.some(([id]) => !tabs.some(tab => tab[0] === id));
+    const tab = (attrs, label, ico, active) => `<button type="button" ${attrs} class="${active ? 'active' : ''}" ${active ? 'aria-current="page"' : ''}><span class="tab-icon">${icon(ico)}</span><span class="tab-label">${tx(label)}</span></button>`;
+    $('tabbar').innerHTML = tabs.map(([id, label, ico]) => tab(`data-page="${id}"`, label, ico, state.page === id)).join('') + (more ? tab('data-tab-more aria-controls="sidebar" aria-expanded="false"', 'More', 'more', !tabs.some(([id]) => id === state.page)) : '');
+    $('tabbar').setAttribute('aria-label', t('Quick navigation')); $('tabbar').hidden = false; document.body.classList.add('has-tabbar');
+  }
+  function hideTabbar() { $('tabbar').hidden = true; $('tabbar').innerHTML = ''; document.body.classList.remove('has-tabbar'); }
+
+  // ---------- Phone layout helpers ----------
+  // Tables become one card per row on phones (CSS), so each cell carries its column heading as a label.
+  // Number fields get a numeric keypad. Runs on every change to the page, so dialogs and redrawn panels are covered.
+  function enhanceForPhone(root = document) {
+    root.querySelectorAll('table:not([data-cards])').forEach(table => {
+      if (table.closest('.table-view')) return;
+      table.dataset.cards = '';
+      const labels = [...table.querySelectorAll('thead th')].map(th => th.textContent.trim());
+      table.querySelectorAll('tbody tr').forEach(row => [...row.children].forEach((cell, index) => {
+        if (labels[index]) cell.dataset.label = labels[index];
+        else if (cell.querySelector('button, a')) cell.classList.add('cell-actions');
+        // A card titled only "2" reads as "Attempt 2".
+        if (index === 0 && labels[0] && /^\d+$/.test(cell.textContent.trim())) cell.classList.add('cell-count');
+      }));
+    });
+    root.querySelectorAll('input[type=number]:not([inputmode])').forEach(input => {
+      const min = input.getAttribute('min'); const step = input.getAttribute('step') || '';
+      if (min !== null && Number(min) >= 0) input.setAttribute('inputmode', step.includes('.') || min.includes('.') ? 'decimal' : 'numeric');
+    });
+    document.body.classList.toggle('item-open', Boolean(document.querySelector('#content .item-footer')));
+  }
+  function watchForPhone() {
+    let queued = false;
+    new MutationObserver(() => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; enhanceForPhone(); }); }).observe(document.body, { childList: true, subtree: true });
   }
 
   // items: [{ label, count }] as aggregated by m_dashboard_overview.
@@ -198,6 +250,7 @@
   function setNav(open) {
     document.body.classList.toggle('nav-open', open); $('sidebar').inert = !open;
     $('menu-toggle')?.setAttribute('aria-expanded', String(open)); $('menu-toggle')?.setAttribute('aria-label', t(open ? 'Close navigation' : 'Open navigation'));
+    document.querySelector('#tabbar [data-tab-more]')?.setAttribute('aria-expanded', String(open));
   }
   // Hover/focus tooltips for chart marks ([data-tip]); text is inserted with textContent.
   function initTips() {
@@ -213,8 +266,9 @@
     $('sidebar').addEventListener('mouseenter', () => clearTimeout(closeTimer));
     $('sidebar').addEventListener('mouseleave', () => { closeTimer = setTimeout(() => setNav(false), 250); });
     $('menu-toggle').addEventListener('click', event => { const open = !document.body.classList.contains('nav-open'); setNav(open); if (open && event.detail === 0) $('nav').querySelector('button')?.focus(); });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape' && document.body.classList.contains('nav-open')) { setNav(false); $('menu-toggle').focus(); } });
-    document.addEventListener('click', event => { if (document.body.classList.contains('nav-open') && !event.target.closest('#sidebar, #menu-toggle, #nav-edge')) setNav(false); });
+    $('tabbar').addEventListener('click', event => { if (!event.target.closest('[data-tab-more]')) return; const open = !document.body.classList.contains('nav-open'); setNav(open); if (open && event.detail === 0) $('nav').querySelector('button')?.focus(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && document.body.classList.contains('nav-open')) { setNav(false); const more = document.querySelector('#tabbar [data-tab-more]'); (more?.getClientRects().length ? more : $('menu-toggle')).focus(); } });
+    document.addEventListener('click', event => { if (document.body.classList.contains('nav-open') && !event.target.closest('#sidebar, #menu-toggle, #nav-edge, [data-tab-more]')) setNav(false); });
   }
 
   // ---------- Dashboard (v2) ----------
@@ -469,7 +523,7 @@
     const consent = Object.values(social).some(Boolean);
     // Stored values stay in English (dashboards group by them); only the labels change language.
     const choose = (name, options, value, blank) => `<select name="${name}"><option value="">${tx(blank)}</option>${options.map(v => `<option value="${esc(v)}" ${value === v ? 'selected' : ''}>${tx(v)}</option>`).join('')}</select>`;
-    return `<fieldset class="form-section"><legend>${tx('About the business')}</legend><div class="form-grid">${photo ? `<label class="field full">${tx('Profile photo')}<input type="file" name="avatar_file" accept="image/jpeg,image/png,image/webp"><small>${tx('Optional · JPG, PNG or WebP · maximum 3 MB')}</small></label>` : ''}<label class="field">${tx('Business name')}<input name="business_name" value="${esc(profile.business_name || '')}" required></label><label class="field">${tx('Business sector')}<input name="sector" value="${esc(profile.sector || '')}" required list="sector-options" placeholder="${tx('Food, fashion, services...')}"><datalist id="sector-options">${['Food & beverage', 'Fashion & clothing', 'Handicraft', 'Beauty & personal care', 'Retail', 'Services', 'Agriculture', 'Other'].map(v => `<option value="${esc(v)}">`).join('')}</datalist></label><label class="field full">${tx('What does the business do?')}<textarea name="business_description" required minlength="10" placeholder="${tx('What do you sell, and who buys from you?')}">${esc(profile.business_description || '')}</textarea></label><label class="field">${tx('Business start date')}<input type="date" name="business_started_on" value="${esc(profile.business_started_on || '')}"></label><label class="field">${tx('Registration status')}${choose('registration_status', ['Not registered', 'SSM registered', 'Other registration'], profile.registration_status, 'Select status')}</label><label class="field">${tx('Phone number')}<input name="phone" value="${esc(profile.phone || '')}" placeholder="${tx('For example 0123456789')}"><small>${tx('Your mentor may send reminders to this number on WhatsApp.')}</small></label><label class="field">${tx('State')}<span class="select-wrap">${stateSelect(profile.state)}</span></label><label class="field">${tx('Gender')}${choose('gender', ['Female', 'Male'], profile.gender, 'Prefer not to say')}</label><label class="field">${tx('Age')}<input type="number" name="age" min="15" max="100" value="${esc(profile.age ?? '')}"></label><label class="field full">${tx('Business goal')}<textarea name="goal" placeholder="${tx('What would you like to achieve through the programme?')}">${esc(profile.goal || '')}</textarea></label></div></fieldset>
+    return `<fieldset class="form-section"><legend>${tx('About the business')}</legend><div class="form-grid">${photo ? `<label class="field full">${tx('Profile photo')}<input type="file" name="avatar_file" accept="image/jpeg,image/png,image/webp"><small>${tx('Optional · JPG, PNG or WebP · maximum 3 MB')}</small></label>` : ''}<label class="field">${tx('Business name')}<input name="business_name" value="${esc(profile.business_name || '')}" required></label><label class="field">${tx('Business sector')}<input name="sector" value="${esc(profile.sector || '')}" required list="sector-options" placeholder="${tx('Food, fashion, services...')}"><datalist id="sector-options">${['Food & beverage', 'Fashion & clothing', 'Handicraft', 'Beauty & personal care', 'Retail', 'Services', 'Agriculture', 'Other'].map(v => `<option value="${esc(v)}">`).join('')}</datalist></label><label class="field full">${tx('What does the business do?')}<textarea name="business_description" required minlength="10" placeholder="${tx('What do you sell, and who buys from you?')}">${esc(profile.business_description || '')}</textarea></label><label class="field">${tx('Business start date')}<input type="date" name="business_started_on" value="${esc(profile.business_started_on || '')}"></label><label class="field">${tx('Registration status')}${choose('registration_status', ['Not registered', 'SSM registered', 'Other registration'], profile.registration_status, 'Select status')}</label><label class="field">${tx('Phone number')}<input type="tel" name="phone" inputmode="tel" autocomplete="tel" value="${esc(profile.phone || '')}" placeholder="${tx('For example 0123456789')}"><small>${tx('Your mentor may send reminders to this number on WhatsApp.')}</small></label><label class="field">${tx('State')}<span class="select-wrap">${stateSelect(profile.state)}</span></label><label class="field">${tx('Gender')}${choose('gender', ['Female', 'Male'], profile.gender, 'Prefer not to say')}</label><label class="field">${tx('Age')}<input type="number" name="age" min="15" max="100" value="${esc(profile.age ?? '')}"></label><label class="field full">${tx('Business goal')}<textarea name="goal" placeholder="${tx('What would you like to achieve through the programme?')}">${esc(profile.goal || '')}</textarea></label></div></fieldset>
 <fieldset class="form-section"><legend>${tx('Before joining the programme')}</legend><p class="help-text">${tx('Rough estimates are fine. Think about the month just before joining. These numbers are the starting point for measuring your progress.')}</p><div class="form-grid" data-auto-profit><label class="field">${tx('Month before joining')}<input type="month" name="baseline_month" value="${esc(profile.baseline_month ? String(profile.baseline_month).slice(0, 7) : previousMonthInput())}" required></label><span></span><label class="field">${tx('About how much did you sell that month? (RM)')}<input type="number" name="baseline_sales" min="0" step="1" value="${esc(profile.baseline_sales ?? '')}" required></label><label class="field">${tx('About how much did running the business cost? (RM)')}<input type="number" name="baseline_costs" min="0" step="1" value="${esc(profile.baseline_operating_costs ?? '')}" required><small>${tx('Stock, ingredients, rent, transport, wages and so on.')}</small></label><label class="field">${tx('Net profit (RM)')}<input type="number" name="baseline_profit" step="1" value="${esc(profile.baseline_profit ?? '')}" data-profit><small>${tx('Worked out as sales minus costs. Change it if you know a better figure.')}</small></label><label class="field">${tx('Employees (0 if it is just you)')}<input type="number" name="employee_count" min="0" value="${esc(profile.employee_count ?? '')}" required></label><label class="field">${tx('About how many customers that month?')}<input type="number" name="baseline_customers" min="0" value="${esc(profile.baseline_customers ?? '')}"><small>${tx('Leave blank if you are not sure.')}</small></label><label class="field">${tx('About how much came from online or WhatsApp orders? (RM)')}<input type="number" name="baseline_online_sales" min="0" step="1" value="${esc(profile.baseline_online_sales ?? '')}"><small>${tx('Leave blank if you are not sure.')}</small></label><div class="field full"><span>${tx('Where do you sell? Tick all that apply.')}</span>${checkboxGroup('channels', CHANNELS, profile.baseline_channels)}</div></div></fieldset>${socialFieldset(social, { consent })}`;
   }
 
@@ -1259,7 +1313,7 @@
   });
 
   async function start() {
-    applyRoute(); applyLang(state.lang); initNavDrawer(); initTips(); const cfg = window.PORTAL_CONFIG || {}; if (!cfg.supabaseUrl || !cfg.supabasePublishableKey) throw new Error('Supabase configuration missing.');
+    applyRoute(); applyLang(state.lang); initNavDrawer(); initTips(); watchForPhone(); const cfg = window.PORTAL_CONFIG || {}; if (!cfg.supabaseUrl || !cfg.supabasePublishableKey) throw new Error('Supabase configuration missing.');
     state.client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabasePublishableKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     const { data, error } = await state.client.auth.getSession(); if (error) return renderLogin(error.message, 'error'); state.session = data.session; if (!state.session) renderLogin(); else await loadMembership();
     // Supabase re-announces SIGNED_IN (and refreshes the token) when the tab regains focus. For the same

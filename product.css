@@ -420,3 +420,128 @@ td small{display:block;margin-top:4px}
 small.reminded{display:block;margin-top:5px;color:var(--muted);font-size:11px}
 #dash-panel-attention td:first-child{min-width:150px}
 #dash-panel-attention td:nth-child(2){min-width:110px}
+
+/* ---------- v12 phone layout (below 650px) ----------
+   A bottom tab bar replaces the menu button, tables turn into one card per row, dialogs fill the screen
+   with the save button always in reach, and text fields are 16px so phones do not zoom in on them. */
+.tabbar,.topbar-title{display:none}
+@media(max-width:650px){
+  /* Top bar: product name on the left, account on the right. Hidden on the sign-in page. */
+  .topbar{min-height:56px;padding:8px 16px;padding-top:max(8px,env(safe-area-inset-top))}
+  .topbar-title{display:block;font-weight:750;font-size:15px;color:var(--green);letter-spacing:-.2px}
+  body.has-tabbar .menu-button{display:none}
+  body.signed-out .topbar{display:none}
+  main{padding:18px 16px 0}
+
+  /* Bottom tab bar */
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));box-shadow:0 -8px 24px #10231c10}
+  .tabbar[hidden],body.focus-mode .tabbar,body.item-open .tabbar{display:none}
+  .tabbar button{flex:1 1 0;min-width:0;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;border-radius:12px;color:var(--muted);font-size:11px;font-weight:600;line-height:1.2;text-align:center;-webkit-tap-highlight-color:transparent}
+  .tabbar button:active .tab-icon{background:#e6ede1}
+  .tabbar button,.tabbar button.active{background:transparent;box-shadow:none;white-space:normal}
+  .tabbar button.active{color:var(--green)}
+  .tabbar .tab-icon{position:relative;display:grid;place-items:center;width:52px;height:30px;border-radius:15px;transition:background .15s}
+  .tabbar button.active .tab-icon{background:var(--soft)}
+  .tabbar .tab-icon svg.icon{width:22px;height:22px}
+  .tabbar button.active .tab-icon svg.icon{stroke-width:2.1}
+  .tabbar .tab-label{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tabbar button{position:relative}
+  .tabbar .nav-badge{position:absolute;top:3px;left:calc(50% + 8px);margin:0;min-width:18px;height:18px;padding:0 5px;font-size:10px;box-shadow:0 0 0 2px #fff}
+  body.has-tabbar main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  body.has-tabbar.item-open main,body.has-tabbar.focus-mode main{padding-bottom:16px}
+  body.has-tabbar footer{display:none}
+  body.has-tabbar #toast{bottom:calc(86px + env(safe-area-inset-bottom))}
+  body.item-open #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+
+  /* Bigger touch targets and 16px text in fields (smaller text makes iPhones zoom in on focus). */
+  .field{font-size:13px}
+  .field input:not([type=checkbox]):not([type=radio]):not([type=file]),.field select,.field textarea,.auth-card input{font-size:16px;min-height:48px}
+  .field textarea{min-height:96px}
+  button.primary,button.secondary,a.primary,a.secondary{min-height:44px}
+  .btn-sm{min-height:40px;padding:8px 13px;font-size:13px}
+  .text-btn{min-height:36px}
+  .page-head{margin-bottom:16px}
+  .page-head h1{font-size:26px}
+  .page-head .actions{display:flex;gap:8px;width:100%}
+  .page-head .actions>button{flex:1;justify-content:center}
+
+  /* Reminder banners: the text gets the full width, the action sits underneath. */
+  .reminder-banner{flex-wrap:wrap;gap:10px 12px;padding:14px}
+  .reminder-banner>div{flex:1 1 calc(100% - 34px)}
+  .reminder-banner>button{margin-left:32px;width:calc(100% - 32px);justify-content:center}
+
+  /* Sign-in */
+  .auth-layout{min-height:0;padding:8px 0 24px;place-items:stretch}
+  .auth-card{width:100%;padding:22px 18px;border-radius:16px}
+  .auth-card h1{font-size:26px}
+  .auth-tabs.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+  .auth-tabs button{justify-content:center;text-align:center;padding:8px 4px;min-height:48px;font-size:12.5px;line-height:1.25}
+  .auth-card form>.primary{width:100%;justify-content:center}
+
+  /* My learning and course home */
+  .course-tiles{grid-template-columns:minmax(0,1fr);gap:14px}
+  .course-tile-cover{height:58px;align-items:center;padding:12px 16px}
+  .course-tile-cover svg{width:28px;height:28px;right:16px;bottom:15px}
+  .course-tile-body{padding:16px}
+  .course-tile-actions{display:grid;grid-template-columns:1fr 1fr}
+  .course-tile-actions>button{justify-content:center}
+  .course-hero{padding:18px;gap:14px;border-radius:16px}
+  .course-hero h1{font-size:24px}
+  .hero-actions{width:100%}
+  .hero-actions>.primary{width:100%;justify-content:center}
+  .hero-progress{display:flex;align-items:center;gap:12px;text-align:left}
+  .ring{width:64px;height:64px;margin:0}
+  .ring b{font-size:16px}
+  .ring small{display:none}
+  .home-modules{gap:12px}
+  .home-module{grid-template-columns:36px minmax(0,1fr);gap:8px 12px;padding:16px;align-items:start}
+  .home-module-number{width:36px;height:36px;border-radius:10px;font-size:14px}
+  .home-module>.secondary{grid-column:1/-1;width:100%;justify-content:center}
+
+  /* Course player: one-line breadcrumb, and Previous / Next pinned to the bottom of the screen. */
+  body.player-mode main{padding:12px 12px 0}
+  .player-toolbar{gap:8px;margin-bottom:12px}
+  .player-crumbs{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;width:100%;scrollbar-width:none;padding-bottom:2px}
+  .player-crumbs::-webkit-scrollbar{display:none}
+  .item-main{border-radius:16px}
+  .item-footer{position:sticky;bottom:0;z-index:5;background:#fff;margin:20px -14px -14px;padding:10px 14px max(10px,env(safe-area-inset-bottom));border-radius:0 0 16px 16px;box-shadow:0 -8px 18px #10231c0d}
+  .item-footer>button{flex:1;justify-content:center}
+
+  /* Tables: one card per row, each value labelled with its column heading. */
+  .table-wrap:has(table[data-cards]){overflow:visible}
+  table[data-cards],table[data-cards]>tbody,table[data-cards]>tbody>tr,table[data-cards]>tbody>tr>td{display:block;width:100%}
+  table[data-cards]>thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  table[data-cards]>tbody>tr{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+  table[data-cards]>tbody>tr:last-child{margin-bottom:0}
+  table[data-cards]>tbody>tr>td{border:0;padding:6px 0;display:flex;align-items:baseline;justify-content:space-between;gap:14px;text-align:right;font-size:13px;min-width:0}
+  table[data-cards]>tbody>tr>td[data-label]::before{content:attr(data-label);flex:0 0 auto;max-width:46%;text-align:left;color:var(--muted);font-size:12px;font-weight:600}
+  table[data-cards]>tbody>tr>td:first-child{display:block;text-align:left;font-size:15px;padding:0 0 10px;margin-bottom:4px;border-bottom:1px solid #edf1e8}
+  table[data-cards]>tbody>tr>td:first-child::before{content:none}
+  table[data-cards]>tbody>tr>td.cell-count:first-child::before{content:attr(data-label) " ";color:inherit;font:inherit}
+  table[data-cards]>tbody>tr>td:first-child small{font-size:12px}
+  table[data-cards]>tbody>tr>td:empty{display:none}
+  table[data-cards]>tbody>tr>td.cell-actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px}
+  table[data-cards]>tbody>tr>td.cell-actions>*{flex:1 1 auto;justify-content:center}
+  table[data-cards]>tbody>tr>td.cell-actions>.actions{display:flex;flex-wrap:wrap;gap:8px}
+  table[data-cards]>tbody>tr>td.cell-actions>.actions>*{flex:1 1 auto;justify-content:center}
+  table[data-cards] .flag-list{justify-content:flex-end}
+  table[data-cards] td.reminder-cell{min-width:0}
+  table[data-cards] td.reminder-cell:has(.wa-btn){flex-wrap:wrap;gap:6px}
+  table[data-cards] td.reminder-cell:has(.wa-btn)::before{flex-basis:100%;max-width:none}
+  table[data-cards] td.reminder-cell .wa-btn{flex:1 1 100%;justify-content:center}
+  table[data-cards] td.reminder-cell small.reminded{flex-basis:100%;text-align:left;margin-top:0}
+  #dash-panel-attention td:first-child,#dash-panel-attention td:nth-child(2){min-width:0}
+  .card .table-wrap table[data-cards]>tbody>tr{background:#fbfcfa}
+
+  /* Dialogs fill the screen; the title stays at the top and Save stays at the bottom. */
+  dialog{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border:0;border-radius:0}
+  dialog>form{min-height:100%;display:flex;flex-direction:column}
+  .modal-head{position:sticky;top:0;z-index:3;background:#fff;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));align-items:center}
+  .modal-head h2{font-size:18px;line-height:1.3}
+  .modal-head p{font-size:12px;margin:2px 0 0}
+  .modal-head .close-btn{width:44px;height:44px;flex-shrink:0;justify-content:center}
+  .modal-body{padding:16px;flex:1}
+  .modal-body .form-actions{position:sticky;bottom:0;z-index:3;background:#fff;margin:20px -16px -16px;padding:12px 16px max(12px,env(safe-area-inset-bottom));box-shadow:0 -8px 18px #10231c0d}
+  .form-actions>button{flex:1;justify-content:center}
+}
+@media(max-width:650px) and (prefers-reduced-motion:reduce){.tabbar .tab-icon{transition:none}}
